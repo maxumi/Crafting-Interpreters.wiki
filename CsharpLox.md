@@ -1,6 +1,27 @@
-# `Scanner` Class Methods Description
+# `Scanner` Class Methods and Properties Description
+
+## Properties
+
+### `private string Source { get; set; } = ""`
+Holds the source code that is being scanned.
+
+### `private List<Token> Tokens { get; set; } = new List<Token>()`
+Stores the list of tokens that have been scanned from the source code.
+
+### `private static readonly Dictionary<string, TokenType> Keywords`
+Defines a dictionary of reserved keywords in the language and their corresponding token types.
+
+### `private int start = 0`
+Marks the beginning of the current lexeme being scanned.
+
+### `private int current = 0`
+Tracks the current position in the source code being scanned.
+
+### `private int line = 1`
+Keeps track of the current line number in the source code, for error reporting.
 
 ## Constructor
+
 ### `public Scanner(string source)`
 Initializes a new instance of the `Scanner` class with the provided source code.
 
@@ -48,3 +69,4 @@ Checks if a character is either alphabetical or a digit.
 
 ### `private void Identifier()`
 Handles identifiers and keywords by advancing through alphanumeric characters and adding the appropriate token.
+
